@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample WDC for Reddit</title>
+    <meta
+      name="description"
+      content="A simple Tableau Web Data Connector for Reddit. Demonstrates how to work with OAuth."
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://connectors.tableau.com/libs/tableauwdc-2.3.latest.js"></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <section class="section">
+      <div class="container has-text-centered">
+        <h1 class="title">Sample WDC for Reddit</h1>
+        <p class="subtitle">
+          A sample Web Data Connector for connecting to your Reddit data.
+        </p>
+        <div class="field" id="login">
+          <div class="control">
+            <a
+              class="button is-link"
+              href="/authenticate"
+              >Log in</a
+            >
+          </div>
+        </div>
+        <p>
+          Read my
+          <a href="https://sliceofkeesh.com/" target="_blank">blog post</a> to
+          learn how to build your own.
+        </p>
+        <p class="help" id="needTableau"></p>
+      </div>
+    </section>
+    <script>
+      // Catch browser or non-current Desktop users.
+      setTimeout(function () {
+        try {
+          let version = +tableau.platformVersion
+            .split(".")
+            .slice(0, 2)
+            .join(".");
+          if (version < 2019.4)
+            document.innerHTML =
+              "WARNING: This WDC only works in Tableau Desktop 2019.4 or higher. Your version is: " +
+              version +
+              "<a href='https://www.tableau.com/support/releases' target='_blank'>Update now.</a>";
+        } catch (e) {
+          document.getElementById("needTableau").innerHTML =
+            "WARNING: You must open this WDC in Tableau Desktop 2019.4+ to use it. <a href='https://tableau.github.io/webdataconnector/docs/wdc_use_in_tableau.html' target='_blank'>Learn how.</a>";
+        }
+      }, 500);
+    </script>
+  </body>
+</html>

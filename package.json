@@ -1,0 +1,26 @@
+{
+  "name": "sliceofkeesh-reddit-wdc",
+  "version": "1.0.0",
+  "description": "A simple Tableau Web Data Connector for Reddit. Demonstrates how to work with OAuth.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7",
+    "cookie-parser": "^1.4.6"
+  },
+  "engines": {
+    "node": "16.x"
+  },
+  "repository": {
+    "url": "https://github.com/KeshiaRose/sliceofkeesh-reddit-wdc"
+  },
+  "author": "Keshia Rose",
+  "license": "MIT",
+  "keywords": [
+    "node",
+    "express"
+  ]
+}
